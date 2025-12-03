@@ -123,3 +123,4 @@ function clearAll() {
   tasks = [];
   saveTasks();
 }
+clearAll.addEventListener("click", clearAll);
