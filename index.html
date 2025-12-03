@@ -3,33 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Taskaro Smart Task Manager</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="app">
       <header>
-        <h1>GeeksForGeeks TaskBar</h1>
+        <h1>Taskaro – Smart Task Manager</h1>
         <div class="controls">
-          <button id="notifyBtn">Enable Notification</button>
-          <button id="clearAllBtn">Clear All</button>
+          <button id="notifyBtn">Enable Notifications</button>
+          <button id="clearAllBtn">Clear All Tasks</button>
         </div>
       </header>
+
       <div class="top">
         <div class="card">
           <form id="taskForm">
             <div class="row">
               <div class="field">
-                <label for="title">Title</label>
+                <label for="title">Task Title</label>
                 <input
                   id="title"
                   type="text"
-                  placeholder="e.g. Finish report"
+                  placeholder="e.g. Complete project report"
                   required
                 />
               </div>
               <div class="field">
-                <label for="priority">Priority</label>
+                <label for="priority">Priority Level</label>
                 <select id="priority">
                   <option value="medium">Medium</option>
                   <option value="high">High</option>
@@ -40,10 +41,14 @@
 
             <div class="row">
               <div class="field">
-                <label for="notes">Notes</label>
-                <textarea id="notes" placeholder="optional details"></textarea>
+                <label for="notes">Additional Notes</label>
+                <textarea
+                  id="notes"
+                  placeholder="Add extra details (optional)"
+                ></textarea>
               </div>
             </div>
+
             <div class="row">
               <div class="field">
                 <label for="due">Due Date</label>
@@ -57,42 +62,46 @@
                   justify-content: flex-end;
                 "
               >
-                <button class="btn" id="saveBtn">Add Task</button>
+                <button class="btn" id="saveBtn">Save Task</button>
               </div>
             </div>
             <input type="hidden" id="editingId" />
           </form>
         </div>
+
         <div class="card right-card" style="width: 650px">
           <div class="filter">
             <input
               type="text"
               id="search"
               class="search"
-              placeholder="Search Task"
+              placeholder="Search your tasks"
             />
             <select name="" id="filterStatus">
-              <option value="all">All</option>
+              <option value="all">All Tasks</option>
               <option value="active">Active</option>
               <option value="completed">Completed</option>
               <option value="due">Due Soon</option>
             </select>
             <select name="" id="sortBy">
-              <option value="createDesc">Newest</option>
-              <option value="createAsc">Oldest</option>
-              <option value="dueAsc">Due Soon</option>
-              <option value="priorityHigh">Priority</option>
+              <option value="createDesc">Newest First</option>
+              <option value="createAsc">Oldest First</option>
+              <option value="dueAsc">Closest Due Date</option>
+              <option value="priorityHigh">High Priority</option>
             </select>
           </div>
+
           <div id="task" class="list">
-            <!-- task will be coming here  -->
+            <!-- tasks will be rendered here -->
           </div>
         </div>
       </div>
+
       <footer>
-        <div>Stored:<span id="count">0</span> tasks</div>
+        <div>Total Tasks Stored: <span id="count">0</span></div>
       </footer>
     </div>
+
     <script src="app.js"></script>
   </body>
 </html>
